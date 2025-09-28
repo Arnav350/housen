@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+web-build/
+.expo/
+
+# Generated files
+*.log
+.DS_Store
+Thumbs.db
+
+# Config files that shouldn't be formatted
+*.config.js
+*.config.ts
+metro.config.js
+
+# Environment files
+.env*
+
+# Documentation that has specific formatting
+CHANGELOG.md

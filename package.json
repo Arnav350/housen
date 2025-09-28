@@ -1,0 +1,56 @@
+{
+  "name": "housen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student housing group-buying platform",
+  "scripts": {
+    "frontend": "cd frontend && npm run start",
+    "backend": "cd backend && npm run dev",
+    "frontend:build": "cd frontend && npm run build:web",
+    "backend:build": "cd backend && npm run build",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "lint": "cross-env ESLINT_USE_FLAT_CONFIG=false eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint:fix": "cross-env ESLINT_USE_FLAT_CONFIG=false eslint . --ext .js,.jsx,.ts,.tsx --fix",
+    "lint:frontend": "cross-env ESLINT_USE_FLAT_CONFIG=false eslint frontend --ext .js,.jsx,.ts,.tsx",
+    "lint:backend": "cross-env ESLINT_USE_FLAT_CONFIG=false eslint backend --ext .js,.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "format:frontend": "prettier --write frontend/",
+    "format:backend": "prettier --write backend/",
+    "typecheck": "npm run typecheck:frontend && npm run typecheck:backend",
+    "typecheck:frontend": "cd frontend && tsc --noEmit",
+    "typecheck:backend": "cd backend && tsc --noEmit",
+    "check-all": "npm run typecheck && npm run lint && npm run format:check",
+    "lint:prettier": "cross-env ESLINT_USE_FLAT_CONFIG=false eslint . --ext .js,.jsx,.ts,.tsx --rule 'prettier/prettier: warn'",
+    "migrate": "cd backend && npm run migrate",
+    "migrate:reset": "cd backend && npm run migrate:reset"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "keywords": [
+    "student-housing",
+    "group-buying",
+    "react-native",
+    "nodejs",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@react-native-community/eslint-config": "^3.2.0",
+    "@typescript-eslint/eslint-plugin": "^8.44.1",
+    "@typescript-eslint/parser": "^8.44.1",
+    "cross-env": "^10.0.0",
+    "eslint": "^9.36.0",
+    "eslint-config-expo": "^10.0.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.4",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-native": "^5.0.0",
+    "prettier": "^3.6.2"
+  }
+}
